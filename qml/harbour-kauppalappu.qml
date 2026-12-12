@@ -10,7 +10,7 @@ import "cover"
 ApplicationWindow {
     id: app
 
-    readonly property string version: "0.2.7"
+    readonly property string version: "0.2.8"
     property var db: null
     property alias items: itemModel
     property int toBuyCount: 0

@@ -60,6 +60,22 @@ and install it with the file manager (allow untrusted software in Settings), or 
 `gh attestation verify <rpm> --repo jmpx448/harbour-kauppalappu` checks that a file was built
 from this repository.
 
+## Command line (optional)
+
+`tools/lappu` lists and adds items from a computer over ssh. It pipes `tools/lappu.py` to the
+phone's python3, so nothing is installed on the phone. It needs developer mode with SSH turned
+on (Settings → Developer tools); a key login saves typing the password every time.
+
+    export LAPPU_HOST=defaultuser@192.168.1.20   # or a Host from ~/.ssh/config
+    lappu                       # list the items to buy
+    lappu milk 2 l, bread       # add items, separated by a comma and a space
+
+Adding works like the app's input field: quantities are recognised, the same item merges, a
+collected item goes back on the list, and the suggestions learn the name. An open app shows the
+change within two seconds. Tab completion of item names from the history:
+`ln -s "$PWD/tools/lappu-completion.bash" ~/.local/share/bash-completion/completions/lappu`
+(it reads a cache that every `lappu` run refreshes, so Tab never waits for the phone).
+
 ## Translations
 
 Qt Linguist files in `translations/` (`harbour-kauppalappu-<lang>.ts`); the source language

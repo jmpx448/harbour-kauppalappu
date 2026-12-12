@@ -1,0 +1,33 @@
+#!/bin/bash
+# Kauppalappu from the laptop: runs tools/lappu.py on the phone over ssh (the script is
+# piped, nothing is installed on the phone). Usage: see the top of lappu.py.
+#   lappu                  list the items to buy
+#   lappu milk 2 l, bread  add items
+# LAPPU_HOST is the phone's ssh host: a Host from ~/.ssh/config or defaultuser@<address>.
+# Developer mode with SSH turned on is needed (Settings > Developer tools); a key login
+# saves typing the password every time.
+# Every run also refreshes the cache of the Tab completion (tools/lappu-completion.bash),
+# so the completion itself never waits for ssh.
+set -euo pipefail
+here=$(dirname "$(readlink -f "$0")")
+host=${LAPPU_HOST:?"set LAPPU_HOST to the ssh host of the phone, e.g. LAPPU_HOST=defaultuser@192.168.1.20"}
+cache=${LAPPU_CACHE_FILE:-${XDG_CACHE_HOME:-$HOME/.cache}/kauppalappu/history.tsv}
+args=$(printf '%s' "$*" | base64 -w0)
+out=$(ssh -o ConnectTimeout=15 "$host" \
+    "PYTHONIOENCODING=utf-8 LAPPU_CACHE=1 LAPPU_ARGS_B64=$args python3 -" < "$here/lappu.py")
+
+sep=$'\x1e'
+# lappu.py always prints the list first ("The list is empty." at least), then the separator.
+if [[ $out == *$'\n'"$sep"* ]]; then
+    printf '%s\n' "${out%%$'\n'"$sep"*}"
+    data=${out#*$'\n'"$sep"}
+    data=${data#$'\n'}
+    # Written next to the old one and renamed: a Tab pressed meanwhile reads a whole file.
+    mkdir -p "$(dirname "$cache")"
+    tmp=$(mktemp "$cache.XXXXXX")
+    printf '%s\n' "$data" > "$tmp"
+    chmod 600 "$tmp"
+    mv -f "$tmp" "$cache"
+else
+    printf '%s\n' "$out"
+fi

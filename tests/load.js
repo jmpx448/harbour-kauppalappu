@@ -27,8 +27,8 @@ function load(file) {
 
 // Stand-in for a QtQuick.LocalStorage database: transaction/readTransaction, executeSql
 // returns {rows: {length, item(i)}, rowsAffected, insertId (string)}.
-function fakeDatabase() {
-    const sqlite = new DatabaseSync(":memory:");
+function fakeDatabase(file) {
+    const sqlite = new DatabaseSync(file || ":memory:");
     function tx(readOnly) {
         return {
             executeSql(sql, args) {

@@ -24,7 +24,7 @@ jobs:
       TAG: ${{ github.ref_name }}
     steps:
       - name: Build tools
-        run: dnf -y -q install git make tar bzip2 xz rpm-build qt5-linguist nodejs gh
+        run: dnf -y -q install git make tar bzip2 xz rpm-build qt5-linguist nodejs python3 gh
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Tag matches the spec version
         run: |
