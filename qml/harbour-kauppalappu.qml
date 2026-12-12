@@ -22,6 +22,29 @@ ApplicationWindow {
     // Rows: itemId, name, quantity, collected (bool), group ("toBuy" / "collected").
     ListModel { id: itemModel }
 
+    // Another program can change the database while the app is open (tools/lappu adds items over
+    // ssh). While the app is in front, and at once when it comes to the front, read the list
+    // again if it changed.
+    property string _dbStamp: ""
+    // True while an item is dragged: a reload would move the dragged row back, so it waits.
+    property bool reloadPaused: false
+    Timer {
+        interval: 2000
+        repeat: true
+        triggeredOnStart: true
+        running: Qt.application.state === Qt.ApplicationActive && app.db !== null
+        onTriggered: {
+            if (app.reloadPaused)
+                return;
+            var s = Storage.stamp(app.db);
+            if (s !== app._dbStamp) {
+                if (app._dbStamp !== "")
+                    load();
+                app._dbStamp = s;
+            }
+        }
+    }
+
     // The model is updated in place (insert/move/set), not cleared: the list does not jump
     // to the top or lose its scroll position when an item is ticked.
     function _sync(rows) {

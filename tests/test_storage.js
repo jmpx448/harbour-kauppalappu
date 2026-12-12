@@ -50,6 +50,21 @@ test("add: a collected item is put back to buy with the new quantity", () => {
     assert.deepEqual(j(S.items(db)), [{ id: a.id, name: "bread", quantity: "", collected: 0, added: 60, position: 1 }]);
 });
 
+test("stamp changes when items are added, ticked or their quantity changes", () => {
+    const db = fresh();
+    const s0 = S.stamp(db);
+    const a = j(S.add(db, "a", 1)).id;
+    const s1 = S.stamp(db);
+    assert.notEqual(s1, s0);
+    S.toggleCollected(db, a, 10);
+    const s2 = S.stamp(db);
+    assert.notEqual(s2, s1);
+    assert.equal(S.stamp(db), s2);
+    S.toggleCollected(db, a, 20);
+    S.add(db, "a 2", 30);              // merges into the same row: only the quantity changes
+    assert.notEqual(S.stamp(db), s1);
+});
+
 test("toggleCollected back and forth, and ordering", () => {
     const db = fresh();
     const a = j(S.add(db, "a", 1)).id;

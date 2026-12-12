@@ -93,6 +93,23 @@ function add(db, input, now) {
     return result;
 }
 
+// A fingerprint of the items: it changes when another program (tools/lappu) adds, edits,
+// removes, reorders or ticks items in the database. The list is short, so the whole of it is
+// cheap enough to read every few seconds.
+function stamp(db) {
+    var s = "";
+    db.readTransaction(function (tx) {
+        var rows = tx.executeSql("SELECT id, name, quantity, collected, position FROM items "
+                                 + "ORDER BY id").rows;
+        for (var i = 0; i < rows.length; i++) {
+            var r = rows.item(i);
+            s += r.id + "\t" + r.name + "\t" + r.quantity + "\t" + r.collected + "\t"
+                 + r.position + "\n";
+        }
+    });
+    return s;
+}
+
 function toggleCollected(db, id, now) {
     db.transaction(function (tx) {
         tx.executeSql("UPDATE items SET collected = CASE collected WHEN 0 THEN ? ELSE 0 END WHERE id = ?",

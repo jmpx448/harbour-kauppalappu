@@ -13,6 +13,7 @@ Page {
     // Items whose timer ran out during a drag: reloading the list then would move the
     // dragged row back, so they are collected when the drag ends.
     property var waitingForDrag: []
+    Binding { target: app; property: "reloadPaused"; value: page.dragged >= 0 }
 
     function collect(itemId) {
         if (dragged >= 0)
