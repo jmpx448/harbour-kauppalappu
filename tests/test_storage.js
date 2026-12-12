@@ -53,6 +53,7 @@ test("add: a collected item is put back to buy with the new quantity", () => {
 test("stamp changes when items are added, ticked or their quantity changes", () => {
     const db = fresh();
     const s0 = S.stamp(db);
+    assert.notEqual(s0, "");           // "" means "not read yet" in the app
     const a = j(S.add(db, "a", 1)).id;
     const s1 = S.stamp(db);
     assert.notEqual(s1, s0);

@@ -101,6 +101,9 @@ function stamp(db) {
     db.readTransaction(function (tx) {
         var rows = tx.executeSql("SELECT id, name, quantity, collected, position FROM items "
                                  + "ORDER BY id").rows;
+        // Starts with the count, so it is never "": the app uses "" for "not read yet", and an
+        // empty list must not look like that (the first item added to it would not show).
+        s = rows.length + "\n";
         for (var i = 0; i < rows.length; i++) {
             var r = rows.item(i);
             s += r.id + "\t" + r.name + "\t" + r.quantity + "\t" + r.collected + "\t"
