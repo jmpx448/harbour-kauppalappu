@@ -33,6 +33,33 @@ SQLite database on the phone (QtQuick.LocalStorage), in the Sailjail data direct
 Recognised units are listed in `UNITS` in `qml/js/logic.js` (metric units, a few Finnish
 packaging abbreviations, `pcs`, `oz`, `lb`); extending the list is a one-line change.
 
+## Install
+
+### With Harpoon (recommended)
+
+[Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon) installs apps straight from their
+GitHub releases and keeps them up to date.
+
+<img src="docs/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/jmpx448/harbour-kauppalappu">
+
+1. Install Harpoon from its [latest release](https://github.com/JuhaniLehtimaeki/Harpoon/releases/latest)
+   (Sailfish OS 5.0+, allow untrusted software in Settings).
+2. In Harpoon, add an app: **scan the QR code**, or paste
+   `https://github.com/jmpx448/harbour-kauppalappu`.
+
+New versions then come through Harpoon. The release RPMs are built and signed by the
+[Release workflow](.github/workflows/release.yml), so Harpoon can check where a package was
+built: set **Check build provenance** to **Refuse unless verified**. Install updates from one
+place only: if you also have Kauppalappu from another source, use just one of them.
+
+### By hand
+
+Download the `.noarch.rpm` from the [latest release](https://github.com/jmpx448/harbour-kauppalappu/releases/latest)
+and install it with the file manager (allow untrusted software in Settings), or in developer mode:
+`devel-su pkcon install-local harbour-kauppalappu-<version>-<release>.noarch.rpm`.
+`gh attestation verify <rpm> --repo jmpx448/harbour-kauppalappu` checks that a file was built
+from this repository.
+
 ## Translations
 
 Qt Linguist files in `translations/` (`harbour-kauppalappu-<lang>.ts`); the source language
