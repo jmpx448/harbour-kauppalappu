@@ -118,6 +118,56 @@
         <source>Collecting</source>
         <translation>Отмечается как купленное</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Сохранённые списки</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Сохранить список</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Название списка</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Название списка, напр. Среда</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Товары к покупке откладываются, а список очищается для нового. Верните их через «Сохранённые списки» в вытягиваемом меню.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Сохранённые списки</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Добавить в список</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Нет сохранённых списков</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

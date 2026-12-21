@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Marquage comme acheté</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Listes enregistrées</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Enregistrer la liste</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Nom de la liste</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Nom de la liste, p. ex. Mercredi</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Les articles à acheter sont mis de côté et la liste est vidée pour une nouvelle. Rajoutez-les depuis « Listes enregistrées » dans le menu déroulant.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Listes enregistrées</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Ajouter à la liste</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Aucune liste enregistrée</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

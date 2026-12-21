@@ -17,6 +17,10 @@ SQLite database on the phone (QtQuick.LocalStorage), in the Sailjail data direct
   A ticked item moves to the collected ones after a three-second countdown in the row; tap the
   row meanwhile to cancel. When the last item is collected, a large tick and “All collected” are
   shown over the list for a moment (a tap closes them), and the header and the cover say so too.
+- Saved lists: pull-down → Save list puts the items to buy aside under a name (for example
+  tomorrow's list while Wednesday's is started) and empties the list; collected items stay.
+  Pull-down → Saved lists shows them, and tapping one adds its items back after the items to
+  buy (an item already to buy gets the quantities merged). Long press to delete one.
 - Order: drag an item to buy by its handle (≡); the list scrolls by itself at the edges.
   A new item goes to the end.
 - Suggestions from items added before: a tap fills the name into the field (`Onion `), and

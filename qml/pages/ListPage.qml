@@ -95,6 +95,18 @@ Page {
                 enabled: app.toBuyCount > 0
                 onClicked: app.sendToWatch()
             }
+            // The items to buy put aside under a name (SaveListDialog), and the lists saved
+            // so (SavedListsPage), to add one back.
+            MenuItem {
+                text: qsTr("Saved lists")
+                visible: app.savedLists.length > 0
+                onClicked: pageStack.push(Qt.resolvedUrl("SavedListsPage.qml"))
+            }
+            MenuItem {
+                text: qsTr("Save list")
+                enabled: app.toBuyCount > 0
+                onClicked: pageStack.push(Qt.resolvedUrl("SaveListDialog.qml"))
+            }
             MenuItem {
                 text: qsTr("Clear collected")
                 enabled: app.collectedCount > 0

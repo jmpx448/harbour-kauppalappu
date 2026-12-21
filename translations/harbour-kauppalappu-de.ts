@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Wird abgehakt</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Gespeicherte Listen</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Liste speichern</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Name der Liste</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Name der Liste, z. B. Mittwoch</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Die zu kaufenden Artikel werden beiseitegelegt und die Liste wird für eine neue geleert. Füge sie über „Gespeicherte Listen“ im Pulldown-Menü wieder hinzu.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Gespeicherte Listen</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Zur Liste hinzufügen</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Keine gespeicherten Listen</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

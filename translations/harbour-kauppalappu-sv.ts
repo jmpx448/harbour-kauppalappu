@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Bockar av</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Sparade listor</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Spara lista</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Listans namn</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Listans namn, t.ex. Onsdag</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Varorna att köpa läggs undan och listan töms för en ny. Lägg tillbaka dem från ”Sparade listor” i rullgardinsmenyn.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Sparade listor</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Lägg till på listan</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Inga sparade listor</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

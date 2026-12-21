@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Merkitään kerätyksi</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Tallennetut listat</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Tallenna lista</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peru</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Listan nimi</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Listan nimi, esim. Keskiviikko</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Ostettavat siirretään talteen ja lista tyhjennetään uutta varten. Palauta ne vetovalikon kohdasta ”Tallennetut listat”.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Tallennetut listat</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Lisää listalle</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Ei tallennettuja listoja</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

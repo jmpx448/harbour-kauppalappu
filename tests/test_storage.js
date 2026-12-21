@@ -17,7 +17,7 @@ test("init is repeatable and records the schema", () => {
     const db = fresh();
     S.init(db);
     const r = db.sqlite.prepare("SELECT value FROM settings WHERE name = 'schema'").all();
-    assert.deepEqual(j(r), [{ value: "1" }]);
+    assert.deepEqual(j(r), [{ value: "2" }]);
 });
 
 test("add: new item, empty input", () => {
@@ -164,7 +164,7 @@ test("settings: fallback when unset, stored value after setSetting, survives ini
     S.setSetting(db, "watch", "0");
     S.init(db);
     assert.equal(S.setting(db, "watch", "1"), "0");
-    assert.equal(S.setting(db, "schema", ""), "1");
+    assert.equal(S.setting(db, "schema", ""), "2");
 });
 
 test("renameHistory: typo fixed, merged into an existing suggestion, rejected", () => {
@@ -191,4 +191,89 @@ test("renameHistory: typo fixed, merged into an existing suggestion, rejected", 
     // The new key is in use: adding the fixed name counts on the same row.
     j(S.add(db, "tomaatti", 9));
     assert.deepEqual(hist()[1], { name: "tomaatti", times: 2, lastUsed: 9 });
+});
+
+test("saveList: items to buy saved in their order and removed, collected stay", () => {
+    const db = fresh();
+    const a = j(S.add(db, "milk 2", 1)).id;
+    j(S.add(db, "bread", 2));
+    j(S.add(db, "eggs", 3));
+    const c = j(S.add(db, "butter", 4)).id;
+    S.toggleCollected(db, c, 5);
+    S.setOrder(db, [S.items(db).find((t) => t.name === "eggs").id, a,
+                    S.items(db).find((t) => t.name === "bread").id]);
+    const r = j(S.saveList(db, "  Wednesday ", 100));
+    assert.equal(r.status, "saved");
+    assert.equal(r.count, 3);
+    assert.deepEqual(names(db), ["butter"], "only the collected item is left");
+    const l = j(S.savedLists(db));
+    assert.equal(l.length, 1);
+    assert.deepEqual([l[0].name, l[0].saved, l[0].count, l[0].names],
+                     ["Wednesday", 100, 3, ["eggs", "milk", "bread"]]);
+});
+
+test("saveList: no name or nothing to buy saves nothing", () => {
+    const db = fresh();
+    assert.equal(j(S.saveList(db, "x", 1)).status, "nothing");
+    j(S.add(db, "a", 1));
+    assert.equal(j(S.saveList(db, "   ", 2)).status, "empty");
+    assert.equal(S.items(db).length, 1);
+    assert.equal(S.savedLists(db).length, 0);
+});
+
+test("savedLists: newest first", () => {
+    const db = fresh();
+    j(S.add(db, "a", 1));
+    S.saveList(db, "first", 10);
+    j(S.add(db, "b", 2));
+    S.saveList(db, "second", 20);
+    assert.deepEqual(j(S.savedLists(db)).map((l) => l.name), ["second", "first"]);
+});
+
+test("restoreList: items back after the items to buy, merged, history untouched, list gone", () => {
+    const db = fresh();
+    j(S.add(db, "milk 2", 1));
+    j(S.add(db, "bread", 2));
+    const id = j(S.saveList(db, "Wed", 10)).id;
+    const before = j(S.history(db));
+    j(S.add(db, "coffee", 20));
+    j(S.add(db, "Milk 1", 21));
+    assert.equal(S.restoreList(db, id, 30), 2);
+    assert.deepEqual(j(S.items(db)).map((t) => [t.name, t.quantity]),
+                     [["coffee", ""], ["Milk", "3"], ["bread", ""]]);
+    assert.equal(S.savedLists(db).length, 0);
+    const h = j(S.history(db));
+    assert.equal(h.find((x) => x.name.toLowerCase() === "bread").times,
+                 before.find((x) => x.name === "bread").times, "restoring does not count as using");
+});
+
+test("restoreList: a collected item on the list is put back to buy", () => {
+    const db = fresh();
+    j(S.add(db, "bread", 1));
+    const id = j(S.saveList(db, "Wed", 10)).id;
+    const b = j(S.add(db, "bread 2", 11)).id;
+    S.toggleCollected(db, b, 12);
+    S.restoreList(db, id, 20);
+    assert.deepEqual(j(S.items(db)).map((t) => [t.name, t.quantity, t.collected]), [["bread", "", 0]]);
+});
+
+test("removeSavedList deletes the list and its items only", () => {
+    const db = fresh();
+    j(S.add(db, "a", 1));
+    const x = j(S.saveList(db, "x", 10)).id;
+    j(S.add(db, "b", 2));
+    S.saveList(db, "y", 20);
+    S.removeSavedList(db, x);
+    assert.deepEqual(j(S.savedLists(db)).map((l) => [l.name, l.names]), [["y", ["b"]]]);
+    assert.equal(db.sqlite.prepare("SELECT COUNT(*) AS n FROM saved_items").get().n, 1);
+});
+
+test("a schema 1 database gets the saved list tables from init", () => {
+    const db = fakeDatabase();
+    db.sqlite.exec("CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT NOT NULL)");
+    db.sqlite.exec("INSERT INTO settings VALUES ('schema', '1')");
+    S.init(db);
+    j(S.add(db, "a", 1));
+    assert.equal(j(S.saveList(db, "x", 2)).status, "saved");
+    assert.equal(S.setting(db, "schema", ""), "2");
 });

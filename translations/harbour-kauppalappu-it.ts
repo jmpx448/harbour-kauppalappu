@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Spunta in corso</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Liste salvate</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Salva lista</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Nome della lista</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Nome della lista, es. Mercoledì</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Gli articoli da comprare vengono messi da parte e la lista viene svuotata per una nuova. Aggiungili di nuovo da «Liste salvate» nel menu a tendina.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Liste salvate</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Aggiungi alla lista</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Nessuna lista salvata</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

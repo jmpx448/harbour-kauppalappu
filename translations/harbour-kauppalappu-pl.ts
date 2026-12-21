@@ -118,6 +118,56 @@
         <source>Collecting</source>
         <translation>Oznaczanie jako kupione</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Zapisane listy</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Zapisz listę</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Zapisz</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Nazwa listy</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Nazwa listy, np. Środa</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Produkty do kupienia zostaną odłożone, a lista wyczyszczona na nową. Przywróć je z „Zapisanych list” w menu rozwijanym.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Zapisane listy</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Dodaj do listy</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Brak zapisanych list</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

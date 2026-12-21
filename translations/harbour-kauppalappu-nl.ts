@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Wordt afgevinkt</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Opgeslagen lijsten</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Lijst opslaan</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Opslaan</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Naam van de lijst</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Naam van de lijst, bijv. Woensdag</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>De te kopen artikelen worden apart gezet en de lijst wordt leeggemaakt voor een nieuwe. Zet ze terug via ‘Opgeslagen lijsten’ in het pull-downmenu.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Opgeslagen lijsten</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Aan de lijst toevoegen</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>Geen opgeslagen lijsten</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

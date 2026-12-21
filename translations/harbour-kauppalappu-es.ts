@@ -116,6 +116,56 @@
         <source>Collecting</source>
         <translation>Marcando como comprado</translation>
     </message>
+    <message>
+        <source>Saved lists</source>
+        <translation>Listas guardadas</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>Guardar lista</translation>
+    </message>
+</context>
+<context>
+    <name>SaveListDialog</name>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Name of the list</source>
+        <translation>Nombre de la lista</translation>
+    </message>
+    <message>
+        <source>Name of the list, e.g. Wednesday</source>
+        <translation>Nombre de la lista, p. ej. Miércoles</translation>
+    </message>
+    <message>
+        <source>The items to buy are put aside and the list is emptied for a new one. Add them back from Saved lists in the pull-down menu.</source>
+        <translation>Los productos por comprar se guardan aparte y la lista se vacía para una nueva. Vuelve a añadirlos desde «Listas guardadas» en el menú desplegable.</translation>
+    </message>
+</context>
+<context>
+    <name>SavedListsPage</name>
+    <message>
+        <source>Saved lists</source>
+        <translation>Listas guardadas</translation>
+    </message>
+    <message>
+        <source>Add to the list</source>
+        <translation>Añadir a la lista</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>No saved lists</source>
+        <translation>No hay listas guardadas</translation>
+    </message>
 </context>
 <context>
     <name>SettingsPage</name>

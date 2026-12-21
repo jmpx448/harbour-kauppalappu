@@ -10,7 +10,7 @@ import "cover"
 ApplicationWindow {
     id: app
 
-    readonly property string version: "0.2.8"
+    readonly property string version: "0.2.9"
     property var db: null
     property alias items: itemModel
     property int toBuyCount: 0
@@ -199,6 +199,27 @@ ApplicationWindow {
     }
 
     function clearCollected() { Storage.clearCollected(db); load(); }
+
+    // Saved lists ("Save list"): the items to buy put aside under a name, added back later.
+    property var savedLists: []
+    function loadSaved() { savedLists = Storage.savedLists(db); }
+    // Returns the number of items saved (0: nothing was saved).
+    function saveList(name) {
+        var r = Storage.saveList(db, name, Date.now());
+        load();
+        loadSaved();
+        if (r.status === "saved" && watchActive)
+            sendToWatch();
+        return r.count;
+    }
+    function restoreList(listId) {
+        Storage.restoreList(db, listId, Date.now());
+        load();
+        loadSaved();
+        if (watchActive)
+            sendToWatch();
+    }
+    function removeSavedList(listId) { Storage.removeSavedList(db, listId); loadSaved(); }
     function forget(name) { Storage.forget(db, name); load(); }
     function renameSuggestion(oldName, newName) { Storage.renameHistory(db, oldName, newName); load(); }
 
@@ -207,6 +228,7 @@ ApplicationWindow {
         Storage.init(db);
         watchEnabled = Storage.setting(db, "watch", "0") === "1";
         load();
+        loadSaved();
     }
 
     initialPage: Component { ListPage { } }

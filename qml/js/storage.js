@@ -6,12 +6,15 @@
 // items.collected = 0 (not collected) or the time of collecting in milliseconds.
 // items.position = the order the user has dragged the items to buy into.
 // history remembers every item ever added, for suggestions.
+// saved_lists / saved_items: lists put aside with "Save list" (the items to buy, in their
+// order), to be added back to the list later. Schema 2 added them (CREATE IF NOT EXISTS,
+// so a schema 1 database just gets the new tables).
 //
 // ⚠️ Qt 5.6's LocalStorage binds an empty string as NULL, and quantity is NOT NULL →
 // every quantity binding goes through COALESCE(?, '') (on the phone, tapping a suggestion
 // failed with "NOT NULL constraint failed"). tests/load.js mimics this.
 
-var SCHEMA = 1;
+var SCHEMA = 2;
 
 function _rows(result) {
     var r = [];
@@ -33,6 +36,11 @@ function init(db) {
         tx.executeSql("CREATE TABLE IF NOT EXISTS history ("
                       + "name_key TEXT PRIMARY KEY, name TEXT NOT NULL, times INTEGER NOT NULL, "
                       + "last_used INTEGER NOT NULL)");
+        tx.executeSql("CREATE TABLE IF NOT EXISTS saved_lists ("
+                      + "id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, saved INTEGER NOT NULL)");
+        tx.executeSql("CREATE TABLE IF NOT EXISTS saved_items ("
+                      + "list_id INTEGER NOT NULL, position INTEGER NOT NULL, name TEXT NOT NULL, "
+                      + "quantity TEXT NOT NULL DEFAULT '')");
         // Future schema upgrades: read the stored version here before overwriting it.
         tx.executeSql("INSERT OR REPLACE INTO settings (name, value) VALUES ('schema', ?)", [String(SCHEMA)]);
     });
@@ -60,36 +68,44 @@ function add(db, input, now) {
     var p = Logic.parse(input);
     if (!p)
         return { status: "empty", id: -1 };
-    var key = Logic.normalize(p.name);
     var result = null;
     db.transaction(function (tx) {
-        var open = _rows(tx.executeSql(
-            "SELECT id, quantity FROM items WHERE name_key = ? AND collected = 0 ORDER BY id LIMIT 1", [key]));
-        if (open.length) {
-            tx.executeSql("UPDATE items SET quantity = COALESCE(?, '') WHERE id = ?",
-                          [Logic.mergeQuantities(open[0].quantity, p.quantity), open[0].id]);
-            result = { status: "merged", id: open[0].id };
-        } else {
-            var collected = _rows(tx.executeSql(
-                "SELECT id FROM items WHERE name_key = ? ORDER BY collected DESC, id DESC LIMIT 1", [key]));
-            if (collected.length) {
-                tx.executeSql("UPDATE items SET name = ?, quantity = COALESCE(?, ''), collected = 0, added = ?, "
-                              + "position = " + _NEXT + " WHERE id = ?",
-                              [p.name, p.quantity, now, collected[0].id]);
-                result = { status: "restored", id: collected[0].id };
-            } else {
-                var r = tx.executeSql("INSERT INTO items (name, name_key, quantity, added, position) "
-                                      + "VALUES (?, ?, COALESCE(?, ''), ?, " + _NEXT + ")",
-                                      [p.name, key, p.quantity, now]);
-                result = { status: "added", id: parseInt(r.insertId, 10) };
-            }
-        }
-        // No upsert (ON CONFLICT needs SQLite 3.24; no guarantees from the Qt 5.6 driver).
-        if (tx.executeSql("UPDATE history SET name = ?, times = times + 1, last_used = ? WHERE name_key = ?",
-                          [p.name, now, key]).rowsAffected === 0)
-            tx.executeSql("INSERT INTO history (name_key, name, times, last_used) VALUES (?, ?, 1, ?)",
-                          [key, p.name, now]);
+        result = _put(tx, p, now, true);
     });
+    return result;
+}
+
+// Adding inside a transaction, p = {name, quantity} already cleaned. remember = false
+// leaves the history alone: putting a saved list back is not the user adding items again.
+function _put(tx, p, now, remember) {
+    var key = Logic.normalize(p.name);
+    var result = null;
+    var open = _rows(tx.executeSql(
+        "SELECT id, quantity FROM items WHERE name_key = ? AND collected = 0 ORDER BY id LIMIT 1", [key]));
+    if (open.length) {
+        tx.executeSql("UPDATE items SET quantity = COALESCE(?, '') WHERE id = ?",
+                      [Logic.mergeQuantities(open[0].quantity, p.quantity), open[0].id]);
+        result = { status: "merged", id: open[0].id };
+    } else {
+        var collected = _rows(tx.executeSql(
+            "SELECT id FROM items WHERE name_key = ? ORDER BY collected DESC, id DESC LIMIT 1", [key]));
+        if (collected.length) {
+            tx.executeSql("UPDATE items SET name = ?, quantity = COALESCE(?, ''), collected = 0, added = ?, "
+                          + "position = " + _NEXT + " WHERE id = ?",
+                          [p.name, p.quantity, now, collected[0].id]);
+            result = { status: "restored", id: collected[0].id };
+        } else {
+            var r = tx.executeSql("INSERT INTO items (name, name_key, quantity, added, position) "
+                                  + "VALUES (?, ?, COALESCE(?, ''), ?, " + _NEXT + ")",
+                                  [p.name, key, p.quantity, now]);
+            result = { status: "added", id: parseInt(r.insertId, 10) };
+        }
+    }
+    // No upsert (ON CONFLICT needs SQLite 3.24; no guarantees from the Qt 5.6 driver).
+    if (remember && tx.executeSql("UPDATE history SET name = ?, times = times + 1, last_used = ? "
+                                  + "WHERE name_key = ?", [p.name, now, key]).rowsAffected === 0)
+        tx.executeSql("INSERT INTO history (name_key, name, times, last_used) VALUES (?, ?, 1, ?)",
+                      [key, p.name, now]);
     return result;
 }
 
@@ -187,6 +203,75 @@ function renameHistory(db, oldName, newName) {
         }
     });
     return result;
+}
+
+// Save list: the items to buy go to a saved list called name, in their order, and leave the
+// list; collected items stay. Returns {status, id, count}: "empty" (no name) | "nothing"
+// (nothing to buy) | "saved".
+function saveList(db, name, now) {
+    var n = Logic.clean(name);
+    if (n === "")
+        return { status: "empty", id: -1, count: 0 };
+    var result = { status: "nothing", id: -1, count: 0 };
+    db.transaction(function (tx) {
+        var open = _rows(tx.executeSql("SELECT id, name, quantity FROM items WHERE collected = 0 "
+                                       + "ORDER BY position, id"));
+        if (!open.length)
+            return;
+        var id = parseInt(tx.executeSql("INSERT INTO saved_lists (name, saved) VALUES (?, ?)",
+                                        [n, now]).insertId, 10);
+        for (var i = 0; i < open.length; ++i) {
+            tx.executeSql("INSERT INTO saved_items (list_id, position, name, quantity) "
+                          + "VALUES (?, ?, ?, COALESCE(?, ''))", [id, i + 1, open[i].name, open[i].quantity]);
+        }
+        tx.executeSql("DELETE FROM items WHERE collected = 0");
+        result = { status: "saved", id: id, count: open.length };
+    });
+    return result;
+}
+
+// The saved lists, newest first: [{id, name, saved, count, names}], names = the item names
+// in order, for showing what is on the list.
+function savedLists(db) {
+    var r = [];
+    db.readTransaction(function (tx) {
+        r = _rows(tx.executeSql("SELECT id, name, saved FROM saved_lists ORDER BY saved DESC, id DESC"));
+        for (var i = 0; i < r.length; ++i) {
+            var items = _rows(tx.executeSql("SELECT name FROM saved_items WHERE list_id = ? ORDER BY position",
+                                            [r[i].id]));
+            r[i].count = items.length;
+            r[i].names = items.map(function (t) { return t.name; });
+        }
+    });
+    return r;
+}
+
+// A saved list back on the list: its items are added after the items to buy, merged as
+// adding them by hand would (same item to buy → quantities merged), without counting them
+// as used again in the history. The saved list is then gone. Returns the number of items.
+function restoreList(db, id, now) {
+    var n = 0;
+    db.transaction(function (tx) {
+        var items = _rows(tx.executeSql("SELECT name, quantity FROM saved_items WHERE list_id = ? "
+                                        + "ORDER BY position", [id]));
+        for (var i = 0; i < items.length; ++i) {
+            var p = { name: Logic.clean(items[i].name), quantity: Logic.clean(items[i].quantity) };
+            if (p.name !== "") {
+                _put(tx, p, now, false);
+                ++n;
+            }
+        }
+        tx.executeSql("DELETE FROM saved_items WHERE list_id = ?", [id]);
+        tx.executeSql("DELETE FROM saved_lists WHERE id = ?", [id]);
+    });
+    return n;
+}
+
+function removeSavedList(db, id) {
+    db.transaction(function (tx) {
+        tx.executeSql("DELETE FROM saved_items WHERE list_id = ?", [id]);
+        tx.executeSql("DELETE FROM saved_lists WHERE id = ?", [id]);
+    });
 }
 
 // User settings in the settings table (values are strings; "schema" is reserved).
