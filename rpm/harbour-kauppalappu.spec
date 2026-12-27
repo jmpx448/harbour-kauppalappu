@@ -2,7 +2,7 @@ Name:       harbour-kauppalappu
 Version:    0.2.9
 Release:    1
 Summary:    Shopping list for Sailfish OS
-License:    MIT
+License:    GPL-3.0-or-later
 URL:        https://github.com/jmpx448/harbour-kauppalappu
 BuildArch:  noarch
 # SailfishOS:Chum (OBS): the tar_git service packs the repository into this tarball.

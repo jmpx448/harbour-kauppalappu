@@ -119,4 +119,6 @@ The icon is drawn by `icons/draw.sh` (ImageMagick 7).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). © 2026 jmpx448.
+GPL-3.0-or-later, see [LICENSE](LICENSE). © 2026 jmpx448.
+
+Versions up to 0.2.9 were released under the MIT license.

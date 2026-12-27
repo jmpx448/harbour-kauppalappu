@@ -53,7 +53,7 @@ Page {
             }
             DetailItem {
                 label: qsTr("License")
-                value: "MIT"
+                value: "GPL-3.0-or-later"
             }
 
             Label {
